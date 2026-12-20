@@ -1,10 +1,10 @@
--- Almost everythinng was made by Topit
+-- DOLLARWARE UI LIBRARY
+-- MADE BY TOPIT
 
 -- warning: comments are mostly retarded / useless
 -- some shit makes no sense but idc enough to fix it
 
 -- started on 5/18/22
--- last update 12/20/26
 
 local inputService = game:GetService('UserInputService')
 local renderService = game:GetService('RunService')
@@ -282,6 +282,10 @@ do
             ControlGradient1 = Color3.fromRGB(255, 255, 255); -- top color for extra gradient effects
             ControlGradient2 = Color3.fromRGB(192, 192, 192); -- bottom color for extra gradient effects
         }
+    end
+    if (typeof(args[1]) == 'table' and typeof(args[1].accentColor) == 'Color3') then
+        theme.Primary = args[1].accentColor
+        theme.Secondary = args[1].accentColor
     end
 end
 
@@ -5500,337 +5504,304 @@ do
         elemClasses.dropdownOption = dropdownOption
     end]]
 
-    -- Unfinished
-    -- DROPDOWN
-    --[[
-    do 
-        local dropdown = {} do 
-            dropdown.__index = dropdown 
-            setmetatable(dropdown, elemClasses.baseElement)
-            
-            dropdown.class = 'dropdown'
-            
-            do
-                local instances = {} do 
-                    local controlFrame = Instance.new('Frame')
-                    controlFrame.BackgroundTransparency = 1
-                    controlFrame.BackgroundColor3 = Color3.new(0, 1, 1)
-                    controlFrame.Name = '#control'
-                    controlFrame.Size = UDim2.new(1, 0, 0, 20)
-                    controlFrame.Visible = true
-                    controlFrame.ZIndex = 34
-                    
-                    instances.controlFrame = controlFrame
-                    
-                    local clickSensor = Instance.new('TextButton') do 
-                        clickSensor.BackgroundTransparency = 1
-                        clickSensor.Name = '#click-sensor'
-                        clickSensor.Size = UDim2.new(1, 0, 0, 20)
-                        clickSensor.Text = ''
-                        clickSensor.TextTransparency = 1
-                        clickSensor.ZIndex = 34
-                        
-                        clickSensor.Parent = controlFrame
-                        
-                        local button = Instance.new('Frame') do 
-                            button.Active = true
-                            button.AnchorPoint = Vector2.new(1, 0)
-                            button.BackgroundColor3 = theme.Button1
-                            button.Name = '#button'
-                            button.Position = UDim2.new(1, -3, 0, 2)
-                            button.Size = UDim2.new(1, -6, 0, 16)
-                            button.Visible = true
-                            button.ZIndex = 35
-                            
-                            button.Parent = clickSensor
-                            
-                            local round = Instance.new('UICorner') do 
-                                round.CornerRadius = UDim.new(0, rounding and 2 or 0)
-                                round.Name = '#round'
-                                
-                                round.Parent = button
-                            end
-                            
-                            local stroke = Instance.new('UIStroke') do 
-                                stroke.ApplyStrokeMode = 'Border'
-                                stroke.Color = theme.Stroke
-                                stroke.LineJoinMode = 'Round'
-                                stroke.Name = '#stroke'
-                                stroke.Thickness = 1 
-                                
-                                stroke.Parent = button
-                            end
-                            
-                            local label = Instance.new('TextLabel') do 
-                                label.BackgroundTransparency = 1
-                                label.Font = 'SourceSans'
-                                label.Name = '#label'
-                                label.RichText = true
-                                label.Size = UDim2.fromScale(1, 1)
-                                label.Text = 'button'
-                                label.TextColor3 = theme.TextPrimary
-                                label.TextSize = 14
-                                label.TextStrokeColor3 = theme.TextStroke
-                                label.TextStrokeTransparency = 0.8
-                                label.TextTransparency = 0
-                                label.TextWrapped = false
-                                label.TextXAlignment = 'Center'
-                                label.TextYAlignment = 'Center'
-                                label.Visible = true
-                                label.ZIndex = 35
-                                
-                                label.Parent = button
-                            end
-                            
-                            local icon = Instance.new('ImageLabel') do 
-                                icon.AnchorPoint = Vector2.new(1, 0)
-                                icon.BackgroundTransparency = 1
-                                icon.Image = 'rbxassetid://9801473013'
-                                icon.ImageColor3 = theme.Secondary
-                                icon.Name = '#icon'
-                                icon.Position = UDim2.fromScale(1, 0)
-                                icon.Rotation = 0
-                                icon.Size = UDim2.fromOffset(16, 16)
-                                icon.Visible = true
-                                icon.ZIndex = 35
-                                
-                                icon.Parent = button
-                                
-                                local gradient = Instance.new('UIGradient') do 
-                                    gradient.Color = ColorSequence.new(
-                                        theme.ControlGradient1,
-                                        theme.ControlGradient2
-                                    )
-                                    gradient.Rotation = 90
-                                    gradient.Enabled = true
-                                    gradient.Name = '#gradient'
-                                    
-                                    gradient.Parent = icon
-                                end
-                            end
-                        end
-                        
-                        
-                        local menu = Instance.new('ScrollingFrame') do 
-                            menu.BackgroundColor3 = theme.Window3
-                            menu.BorderSizePixel = 0
-                            menu.BottomImage = 'rbxassetid://9416839567'
-                            menu.ClipsDescendants = true
-                            menu.CanvasSize = UDim2.fromOffset(0, 0)
-                            menu.MidImage = 'rbxassetid://9416839567'
-                            menu.Name = '#menu'
-                            menu.Position = UDim2.fromOffset(3, 18)
-                            menu.ScrollBarImageTransparency = 0.9
-                            menu.ScrollBarThickness = 1
-                            menu.ScrollingDirection = 'Y'
-                            menu.ScrollingEnabled = true
-                            menu.Size = UDim2.new(1, -6, 0, 0)
-                            menu.TopImage = 'rbxassetid://9416839567'
-                            menu.ZIndex = 34
-                            
-                            menu.Parent = controlFrame
-                            
-                            local layout = Instance.new('UIListLayout') do 
-                                layout.Padding = UDim.new(0, 4)
-                                layout.Name = '#layout'
-                                layout.FillDirection = 'Vertical'
-                                layout.HorizontalAlignment = 'Center'
-                                layout.VerticalAlignment = 'Top'
-                                layout.SortOrder = 'LayoutOrder'
-                                
-                                layout.Parent = menu
-                            end
-                            
-                            local padding = Instance.new('UIPadding') do 
-                                padding.PaddingTop = UDim.new(0, 4)
-                                padding.Name = '#padding'
-                                padding.Parent = menu
-                            end
-                            
-                            local stroke = Instance.new('UIStroke') do 
-                                stroke.ApplyStrokeMode = 'Border'
-                                stroke.Color = theme.Stroke
-                                stroke.LineJoinMode = 'Round'
-                                stroke.Name = '#stroke'
-                                stroke.Thickness = 1 
-                                
-                                stroke.Parent = menu
-                            end
-                        end
-                    end
+    -- DROPDOWNS (single + multi)
+    do
+        local dropdown = {}
+        dropdown.__index = dropdown
+        setmetatable(dropdown, elemClasses.baseElement)
+        dropdown.class = 'dropdown'
+
+        local function optionText(option)
+            if typeof(option) == 'table' then
+                return tostring(option.text or option.name or option.value or 'Option')
+            end
+            return tostring(option)
+        end
+
+        local function updateDropdownLabel(self)
+            local label = self.instances.label
+            if self.multi then
+                local names = {}
+                for _, option in ipairs(self.options) do
+                    local value = optionText(option)
+                    if self.selected[value] then table.insert(names, value) end
                 end
-                dropdown.instances = instances 
-            end
-            
-            dropdown.focused = false
-            dropdown.openState = false
-            
-            
-            dropdown.open = function(self) 
-                self.openState = true 
-                self:fireEvent('onOpen')
-                
-                
-                local frame = self.instances.button
-                if (self.focused) then
-                    tween(frame, {BackgroundColor3 = theme.Button4}, 0.2, 1)
-                else
-                    tween(frame, {BackgroundColor3 = theme.Button2}, 0.2, 1)
-                end
-                tween(self.instances.icon, {
-                    Rotation = 180,
-                    ImageColor3 = theme.Primary
-                }, 0.3, 1)
-                
-                
-                tween(self.instances.menu, {
-                    Size = UDim2.new(1, -6, 0, 68)
-                }, 0.2, 1)
-                tween(self.instances.controlFrame, {
-                    Size = UDim2.new(1, 0, 0, 68+20)
-                }, 0.2, 1)
-            end
-            dropdown.close = function(self) 
-                self.openState = false
-                self:fireEvent('onClose')
-                
-                local frame = self.instances.button
-                if (self.focused) then
-                    tween(frame, {BackgroundColor3 = theme.Button2}, 0.2, 1)
-                else
-                    tween(frame, {BackgroundColor3 = theme.Button1}, 0.2, 1)
-                end
-                tween(self.instances.icon, {
-                    Rotation = 0,
-                    ImageColor3 = theme.Secondary
-                }, 0.3, 1)
-                tween(self.instances.menu, {
-                    Size = UDim2.new(1, -6, 0, 0)
-                }, 0.2, 1)
-                tween(self.instances.controlFrame, {
-                    Size = UDim2.new(1, 0, 0, 20)
-                }, 0.2, 1)
-            end
-            
-            dropdown.isOpen = function(self) 
-                return self.openState 
-            end
-            
-            dropdown.setOptions = function(self, newOptions) 
-                for i, opt in ipairs(self.options) do 
-                    self:removeOption(opt)
-                end
-                for i, opt in ipairs(newOptions) do 
-                    self:addOption(opt)
-                end
-            end
-            dropdown.refresh = dropdown.setOptions
-            
-            dropdown.addOption = function(self) 
-            
-            end
-            
-            dropdown.removeOption = function(self) 
-            
-            end
-            
-            
-            
-            dropdown.click = function(self) 
-                self.openState = not self.openState
-                if (self.openState) then
-                    self:open()
-                else
-                    self:close()
-                end
-                
-                return self
-            end
-            dropdown.__hotkeyFunc = dropdown.click
-            
-            dropdown.signals = {
-                clickSensor = {
-                    MouseEnter = function(inst, self) 
-                        self.focused = true
-                        self:showTooltip()
-                        
-                        
-                        local frame = self.instances.button
-                        if (self.openState) then
-                            tween(frame, {BackgroundColor3 = theme.Button4}, 0.2, 1)
-                        else
-                            tween(frame, {BackgroundColor3 = theme.Button2}, 0.2, 1)
-                        end
-                        tween(frame['#stroke'], {Color = theme.StrokeHover}, 0.2, 1)
-                    end,
-                    MouseLeave = function(inst, self) 
-                        self.focused = false
-                        self:hideTooltip()
-                        
-                        local frame = self.instances.button
-                        if (self.openState) then
-                            tween(frame, {BackgroundColor3 = theme.Button3}, 0.2, 1)
-                        else
-                            tween(frame, {BackgroundColor3 = theme.Button1}, 0.2, 1)
-                        end
-                        tween(frame['#stroke'], {Color = theme.Stroke}, 0.2, 1)
-                    end,
-                    MouseButton1Click = function(inst, self) 
-                        self:click()
-                    end
-                }
-            }
-            
-            dropdown.new = function(self) 
-                
-                local new = setmetatable({}, self)
-                new.binds = {}
-                new.options = {}
-                
-                local instances = {}
-                instances.controlFrame = self.instances.controlFrame:Clone()
-                instances.clickSensor = instances.controlFrame['#click-sensor']
-                instances.button = instances.clickSensor['#button']
-                instances.label = instances.button['#label']
-                instances.icon = instances.button['#icon']
-                instances.menu = instances.controlFrame['#menu']
-                
-                for i, signals in pairs(self.signals) do 
-                    local inst = instances[i]
-                    for signal, func in pairs(signals) do
-                        local h = inst[signal]:Connect(function() 
-                            func(inst, new)
-                        end)
-                    end
-                end
-                
-                new.instances = instances
-                return new
-            end
-            
-            
-            elemClasses.section.addDropdown = function(self, settings) 
-                if (not typeof(settings) == 'table') then
-                    return error('expected type table for settings', 2) 
-                end
-                
-                local s_title = settings.text or 'nil'
-                local s_options = settings.options or {}
-                
-                local new = dropdown:new()
-                new.section = self 
-                new.name = s_title
-                table.insert(self.controls, new)
-                
-                new.instances.label.Text = s_title
-                new.instances.controlFrame.Parent = self.instances.controlMenu
-                return new
+                label.Text = (self.name or 'Dropdown') .. ': ' .. (#names > 0 and table.concat(names, ', ') or (self.placeholder or 'Select...'))
+            else
+                label.Text = (self.name or 'Dropdown') .. ': ' .. (self.selectedValue ~= nil and tostring(self.selectedValue) or (self.placeholder or 'Select...'))
             end
         end
-        -- add class
+
+        local function updateCanvas(self)
+            local menu = self.instances.menu
+            local layout = menu:FindFirstChild('#layout')
+            if layout then
+                menu.CanvasSize = UDim2.fromOffset(0, layout.AbsoluteContentSize.Y + 8)
+            end
+        end
+
+        dropdown.addOption = function(self, option)
+            local value = typeof(option) == 'table' and (option.value or option.name or option.text) or option
+            value = tostring(value)
+            local row = Instance.new('TextButton')
+            row.Name = '#option-' .. value
+            row.BackgroundColor3 = theme.Button1
+            row.BorderSizePixel = 0
+            row.AutoButtonColor = false
+            row.Size = UDim2.new(1, -8, 0, 22)
+            row.Font = Enum.Font.SourceSans
+            row.Text = optionText(option)
+            row.TextColor3 = theme.TextPrimary
+            row.TextSize = 14
+            row.ZIndex = 36
+            row.Parent = self.instances.menu
+            local corner = Instance.new('UICorner')
+            corner.CornerRadius = UDim.new(0, rounding and 2 or 0)
+            corner.Parent = row
+            local stroke = Instance.new('UIStroke')
+            stroke.Color = theme.Stroke
+            stroke.Thickness = 1
+            stroke.Parent = row
+
+            local record = {value = value, text = optionText(option), instance = row}
+            table.insert(self.options, record)
+            row.MouseEnter:Connect(function()
+                tween(row, {BackgroundColor3 = theme.Button2}, 0.12, 1)
+            end)
+            row.MouseLeave:Connect(function()
+                local selected = self.multi and self.selected[value] or (not self.multi and self.selectedValue == value)
+                tween(row, {BackgroundColor3 = selected and theme.Button3 or theme.Button1}, 0.12, 1)
+            end)
+            row.MouseButton1Click:Connect(function()
+                if self.multi then
+                    self.selected[value] = not self.selected[value] or nil
+                    row.Text = (self.selected[value] and '✓  ' or '') .. record.text
+                    row.BackgroundColor3 = self.selected[value] and theme.Button3 or theme.Button1
+                    local selected = {}
+                    for _, item in ipairs(self.options) do
+                        if self.selected[item.value] then table.insert(selected, item.value) end
+                    end
+                    self:fireEvent('onChanged', selected)
+                    self:fireEvent('onSelect', value, self.selected[value] == true)
+                else
+                    self.selectedValue = value
+                    for _, item in ipairs(self.options) do
+                        item.instance.Text = item.text
+                        item.instance.BackgroundColor3 = item.value == value and theme.Button3 or theme.Button1
+                    end
+                    updateDropdownLabel(self)
+                    self:fireEvent('onChanged', value)
+                    self:fireEvent('onSelect', value)
+                    self:close()
+                end
+                updateDropdownLabel(self)
+            end)
+            updateCanvas(self)
+            updateDropdownLabel(self)
+            return self
+        end
+
+        dropdown.removeOption = function(self, option)
+            local value = tostring(typeof(option) == 'table' and (option.value or option.name or option.text) or option)
+            for i = #self.options, 1, -1 do
+                local item = self.options[i]
+                if item.value == value then
+                    item.instance:Destroy()
+                    table.remove(self.options, i)
+                    self.selected[value] = nil
+                    if self.selectedValue == value then self.selectedValue = nil end
+                end
+            end
+            updateCanvas(self)
+            updateDropdownLabel(self)
+            return self
+        end
+
+        dropdown.setOptions = function(self, newOptions)
+            for _, item in ipairs(self.options) do item.instance:Destroy() end
+            self.options = {}
+            self.selected = {}
+            self.selectedValue = nil
+            for _, option in ipairs(newOptions or {}) do self:addOption(option) end
+            updateDropdownLabel(self)
+            return self
+        end
+        dropdown.refresh = dropdown.setOptions
+
+        dropdown.getValue = function(self)
+            if self.multi then
+                local result = {}
+                for _, item in ipairs(self.options) do
+                    if self.selected[item.value] then table.insert(result, item.value) end
+                end
+                return result
+            end
+            return self.selectedValue
+        end
+
+        dropdown.setValue = function(self, value)
+            if self.multi then
+                self.selected = {}
+                for _, item in ipairs(value or {}) do self.selected[tostring(item)] = true end
+                for _, item in ipairs(self.options) do
+                    item.instance.Text = (self.selected[item.value] and '✓  ' or '') .. item.text
+                    item.instance.BackgroundColor3 = self.selected[item.value] and theme.Button3 or theme.Button1
+                end
+            else
+                self.selectedValue = value ~= nil and tostring(value) or nil
+                for _, item in ipairs(self.options) do
+                    item.instance.Text = item.text
+                    item.instance.BackgroundColor3 = item.value == self.selectedValue and theme.Button3 or theme.Button1
+                end
+            end
+            updateDropdownLabel(self)
+            return self
+        end
+
+        dropdown.open = function(self)
+            if self.openState then return self end
+            self.openState = true
+            self:fireEvent('onOpen')
+            tween(self.instances.button, {BackgroundColor3 = self.focused and theme.Button4 or theme.Button2}, 0.2, 1)
+            tween(self.instances.icon, {Rotation = 180, ImageColor3 = theme.Primary}, 0.3, 1)
+            local height = math.min(math.max(#self.options, 1) * 26 + 8, self.maxVisibleHeight or 130)
+            tween(self.instances.menu, {Size = UDim2.new(1, -6, 0, height)}, 0.2, 1)
+            tween(self.instances.controlFrame, {Size = UDim2.new(1, 0, 0, height + 20)}, 0.2, 1)
+            return self
+        end
+        dropdown.close = function(self)
+            if not self.openState then return self end
+            self.openState = false
+            self:fireEvent('onClose')
+            tween(self.instances.button, {BackgroundColor3 = self.focused and theme.Button2 or theme.Button1}, 0.2, 1)
+            tween(self.instances.icon, {Rotation = 0, ImageColor3 = theme.Secondary}, 0.3, 1)
+            tween(self.instances.menu, {Size = UDim2.new(1, -6, 0, 0)}, 0.2, 1)
+            tween(self.instances.controlFrame, {Size = UDim2.new(1, 0, 0, 20)}, 0.2, 1)
+            return self
+        end
+        dropdown.click = function(self)
+            if self.openState then self:close() else self:open() end
+            return self
+        end
+        dropdown.isOpen = function(self) return self.openState end
+        dropdown.__hotkeyFunc = dropdown.click
+
+        dropdown.new = function(self)
+            local new = setmetatable({}, self)
+            new.binds, new.options, new.selected = {}, {}, {}
+            new.openState, new.focused = false, false
+            local frame = Instance.new('Frame')
+            frame.Name = '#control'
+            frame.BackgroundTransparency = 1
+            frame.Size = UDim2.new(1, 0, 0, 20)
+            frame.ZIndex = 34
+            local click = Instance.new('TextButton')
+            click.Name = '#click-sensor'
+            click.BackgroundTransparency = 1
+            click.Text = ''
+            click.Size = UDim2.new(1, 0, 0, 20)
+            click.ZIndex = 35
+            click.Parent = frame
+            local button = Instance.new('Frame')
+            button.Name = '#button'
+            button.AnchorPoint = Vector2.new(1, 0)
+            button.Position = UDim2.new(1, -3, 0, 2)
+            button.Size = UDim2.new(1, -6, 0, 16)
+            button.BackgroundColor3 = theme.Button1
+            button.ZIndex = 35
+            button.Parent = click
+            local corner = Instance.new('UICorner')
+            corner.CornerRadius = UDim.new(0, rounding and 2 or 0)
+            corner.Parent = button
+            local stroke = Instance.new('UIStroke')
+            stroke.Name = '#stroke'
+            stroke.Color = theme.Stroke
+            stroke.Parent = button
+            local label = Instance.new('TextLabel')
+            label.Name = '#label'
+            label.BackgroundTransparency = 1
+            label.Size = UDim2.new(1, -18, 1, 0)
+            label.Position = UDim2.fromOffset(4, 0)
+            label.Font = Enum.Font.SourceSans
+            label.TextSize = 14
+            label.TextColor3 = theme.TextPrimary
+            label.Text = 'Select...'
+            label.TextTruncate = Enum.TextTruncate.AtEnd
+            label.ZIndex = 36
+            label.Parent = button
+            local icon = Instance.new('ImageLabel')
+            icon.Name = '#icon'
+            icon.AnchorPoint = Vector2.new(1, 0)
+            icon.Position = UDim2.new(1, 0, 0, 0)
+            icon.Size = UDim2.fromOffset(16, 16)
+            icon.BackgroundTransparency = 1
+            icon.Image = 'rbxassetid://9801473013'
+            icon.ImageColor3 = theme.Secondary
+            icon.ZIndex = 36
+            icon.Parent = button
+            local menu = Instance.new('ScrollingFrame')
+            menu.Name = '#menu'
+            menu.Position = UDim2.fromOffset(3, 18)
+            menu.Size = UDim2.new(1, -6, 0, 0)
+            menu.BackgroundColor3 = theme.Window3
+            menu.BorderSizePixel = 0
+            menu.ScrollBarThickness = 2
+            menu.ScrollBarImageColor3 = theme.Primary
+            menu.CanvasSize = UDim2.fromOffset(0, 0)
+            menu.ZIndex = 36
+            menu.Parent = frame
+            local layout = Instance.new('UIListLayout')
+            layout.Name = '#layout'
+            layout.Padding = UDim.new(0, 3)
+            layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+            layout.SortOrder = Enum.SortOrder.LayoutOrder
+            layout.Parent = menu
+            local padding = Instance.new('UIPadding')
+            padding.PaddingTop = UDim.new(0, 4)
+            padding.Parent = menu
+            local menuStroke = Instance.new('UIStroke')
+            menuStroke.Color = theme.Stroke
+            menuStroke.Parent = menu
+            new.instances = {controlFrame = frame, clickSensor = click, button = button, label = label, icon = icon, menu = menu}
+            click.MouseEnter:Connect(function()
+                new.focused = true
+                new:showTooltip()
+                tween(button, {BackgroundColor3 = new.openState and theme.Button4 or theme.Button2}, 0.15, 1)
+                tween(stroke, {Color = theme.StrokeHover}, 0.15, 1)
+            end)
+            click.MouseLeave:Connect(function()
+                new.focused = false
+                new:hideTooltip()
+                tween(button, {BackgroundColor3 = new.openState and theme.Button3 or theme.Button1}, 0.15, 1)
+                tween(stroke, {Color = theme.Stroke}, 0.15, 1)
+            end)
+            click.MouseButton1Click:Connect(function() new:click() end)
+            layout:GetPropertyChangedSignal('AbsoluteContentSize'):Connect(function() updateCanvas(new) end)
+            return new
+        end
+
+        local function addDropdown(self, settings, multi)
+            assert(typeof(settings) == 'table', 'expected table for dropdown settings')
+            local new = dropdown:new()
+            new.section = self
+            new.name = settings.text or 'Dropdown'
+            new.placeholder = settings.placeholder or 'Select...'
+            new.multi = multi
+            new.maxVisibleHeight = settings.maxVisibleHeight or 130
+            new.instances.label.Text = new.name .. ': ' .. new.placeholder
+            new.instances.controlFrame.Parent = self.instances.controlMenu
+            table.insert(self.controls, new)
+            for _, option in ipairs(settings.options or {}) do new:addOption(option) end
+            if settings.default ~= nil then new:setValue(settings.default) end
+            if typeof(settings.callback) == 'function' then new:bindToEvent('onChanged', settings.callback) end
+            if typeof(settings.changed) == 'function' then new:bindToEvent('onChanged', settings.changed) end
+            if typeof(settings.onSelect) == 'function' then new:bindToEvent('onSelect', settings.onSelect) end
+            return new
+        end
+        elemClasses.section.addDropdown = function(self, settings) return addDropdown(self, settings, false) end
+        elemClasses.section.addMultiDropdown = function(self, settings) return addDropdown(self, settings, true) end
         elemClasses.dropdown = dropdown
-    end    
-    ]]
+    end
 
     -- SLIDER
     do 
@@ -7674,6 +7645,21 @@ do
         window:setTitle(s_title)
         
         window.size = s_winSize
+
+        -- Built-in appearance settings (accent color picker)
+        if (settings.showAppearanceSettings ~= false) then
+            local appearanceMenu = window:addMenu({text = 'Settings'})
+            local appearanceSection = appearanceMenu:addSection({
+                text = 'Appearance',
+                side = 'left'
+            })
+            appearanceSection:addColorPicker({
+                text = 'Accent Color',
+                color = theme.Primary
+            }, function(color)
+                ui.setAccentColor(color)
+            end)
+        end
         
         -- extra animations :money_mouth:
         task.spawn(function()
@@ -7761,14 +7747,33 @@ do
     end
     
     
-    -- unfinished
-    ui.setTheme = function(newTheme) 
-        if (typeof(theme) ~= 'table') then
-            return error('expected type table for theme', 2)
+    ui.setAccentColor = function(color)
+        assert(typeof(color) == 'Color3', 'expected Color3 for accent color')
+        local previousPrimary, previousSecondary = theme.Primary, theme.Secondary
+        theme.Primary, theme.Secondary = color, color
+        if uiScreen then
+            for _, object in ipairs(uiScreen:GetDescendants()) do
+                if object:IsA('GuiObject') then
+                    if object.BackgroundColor3 == previousPrimary or object.BackgroundColor3 == previousSecondary then object.BackgroundColor3 = color end
+                end
+                if object:IsA('UIStroke') then
+                    if object.Color == previousPrimary or object.Color == previousSecondary then object.Color = color end
+                end
+                if object:IsA('TextLabel') or object:IsA('TextButton') or object:IsA('TextBox') then
+                    if object.TextColor3 == previousPrimary or object.TextColor3 == previousSecondary then object.TextColor3 = color end
+                end
+                if object:IsA('ImageLabel') or object:IsA('ImageButton') then
+                    if object.ImageColor3 == previousPrimary or object.ImageColor3 == previousSecondary then object.ImageColor3 = color end
+                end
+            end
         end
-        
-        theme = newTheme 
-        
+        return ui
+    end
+
+    ui.setTheme = function(newTheme)
+        assert(typeof(newTheme) == 'table', 'expected table for theme')
+        theme = newTheme
+        return ui
     end
     
     
@@ -7847,4 +7852,4 @@ do
 end
 
 
-return ui 
+return ui
