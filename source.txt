@@ -3854,8 +3854,8 @@ do
                     menuFrame.MidImage = 'rbxassetid://9416839567'
                     menuFrame.Name = '#menuFrame'
                     menuFrame.Position = UDim2.fromOffset(1, 1)
-                    menuFrame.ScrollBarImageTransparency = 0.9
-                    menuFrame.ScrollBarThickness = 1 
+                    menuFrame.ScrollBarImageTransparency = 1
+                    menuFrame.ScrollBarThickness = 0 
                     menuFrame.ScrollingDirection = 'Y'
                     menuFrame.ScrollingEnabled = true
                     menuFrame.Size = UDim2.new(1, -2, 1, -2)
@@ -4820,7 +4820,7 @@ do
                                     icon.Active = false
                                     icon.BackgroundTransparency = 1
                                     icon.BorderSizePixel = 0
-                                    icon.Image = 'rbxassetid://9801455339'
+                                    icon.Image = 'rbxassetid://10734950309'
                                     icon.ImageColor3 = Color3.fromRGB(255, 255, 255)
                                     icon.Name = '#icon'
                                     icon.Position = UDim2.fromOffset(0, 0)
@@ -5339,8 +5339,8 @@ do
                             menu.MidImage = 'rbxassetid://9416839567'
                             menu.Name = '#menu'
                             menu.Position = UDim2.fromOffset(3, 20)
-                            menu.ScrollBarImageTransparency = 0.9
-                            menu.ScrollBarThickness = 1
+                            menu.ScrollBarImageTransparency = 1
+                            menu.ScrollBarThickness = 0
                             menu.ScrollingDirection = 'Y'
                             menu.ScrollingEnabled = true
                             menu.Size = UDim2.new(1, -6, 0, 0)
@@ -5720,7 +5720,8 @@ do
             menu.Size = UDim2.new(1, -6, 0, 0)
             menu.BackgroundColor3 = theme.Window3
             menu.BorderSizePixel = 0
-            menu.ScrollBarThickness = 2
+            menu.ScrollBarImageTransparency = 1
+            menu.ScrollBarThickness = 0
             menu.ScrollBarImageColor3 = theme.Primary
             menu.CanvasSize = UDim2.fromOffset(0, 0)
             menu.ZIndex = 36
@@ -7422,7 +7423,7 @@ do
                         end
                     else 
                         self.hotkey = io.KeyCode
-                        self.set = time()
+                        self.set = os.clock()
                         display.Text = ('[%s]'):format(kc)
                         self.inputCon:Disconnect()
                         self.inputCon = nil 
@@ -7743,11 +7744,6 @@ do
                         object.Color = color
                     end
                 end
-                if object:IsA('TextLabel') or object:IsA('TextButton') or object:IsA('TextBox') then
-                    if object.TextColor3 == previousPrimary or object.TextColor3 == previousSecondary then
-                        object.TextColor3 = color
-                    end
-                end
                 if object:IsA('ImageLabel') or object:IsA('ImageButton') then
                     if object.ImageColor3 == previousPrimary or object.ImageColor3 == previousSecondary then
                         object.ImageColor3 = color
@@ -7821,19 +7817,23 @@ do
     -- hotkey handler
     do 
         local hotkeys = ui.hotkeys
-        ui.hkCon = inputService.InputBegan:Connect(function(io, gpe) 
-            if ((not gpe) and (io.UserInputType.Name == 'Keyboard')) then
+        ui.hkCon = inputService.InputBegan:Connect(function(io, gpe)
+            -- UI hotkeys must still work when Roblox marks the input as processed
+            -- (notably modifier keys such as RightShift).
+            if io.UserInputType == Enum.UserInputType.Keyboard then
                 local kc = io.KeyCode
-                
-                for i = 1, #hotkeys do 
+                if kc == Enum.KeyCode.Unknown then return end
+
+                for i = 1, #hotkeys do
                     local hotkey = hotkeys[i]
-                    if (hotkey.hotkey == kc and hotkey.set ~= time()) then
+                    local recentlyBound = hotkey.set and (os.clock() - hotkey.set < 0.15)
+                    if hotkey.hotkey == kc and not hotkey.inputCon and not recentlyBound then
                         local linkedControl = hotkey.linkedControl
-                        if (linkedControl) then 
+                        if linkedControl and linkedControl.__hotkeyFunc then
                             task.spawn(linkedControl.__hotkeyFunc, linkedControl)
                         end
                     end
-                end 
+                end
             end
         end)
     end
