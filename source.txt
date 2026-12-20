@@ -283,6 +283,10 @@ do
             ControlGradient2 = Color3.fromRGB(192, 192, 192); -- bottom color for extra gradient effects
         }
     end
+    -- anngeli.cc default accent color
+    theme.Primary = Color3.fromRGB(255, 255, 255)
+    theme.Secondary = Color3.fromRGB(255, 255, 255)
+
     if (typeof(args[1]) == 'table' and typeof(args[1].accentColor) == 'Color3') then
         theme.Primary = args[1].accentColor
         theme.Secondary = args[1].accentColor
@@ -4534,8 +4538,8 @@ do
                                 icon.Position = UDim2.fromOffset(0, 0)
                                 icon.Rotation = 360
                                 icon.Size = UDim2.fromScale(1, 1)
-                                icon.Visible = true
-                                icon.ZIndex = 35 
+                                icon.Visible = false
+                                icon.ZIndex = 35
                                 
                                 icon.Parent = toggle
                                 
@@ -4567,34 +4571,17 @@ do
                 local icon = toggle['#icon']
                 
                 
+                icon.Visible = false
+                toggle:SetAttribute('DollarwareEnabled', newState)
                 if (newState) then
-                    icon.Image = 'rbxassetid://9801457539'
-                    tween(icon, {
-                        Rotation = 0,
-                        ImageColor3 = theme.Primary
-                    }, 0.3, 1)
-
-                    
-                    if (self.focused) then
-                        tween(toggle, {BackgroundColor3 = theme.Button4}, 0.2, 1)
-                    else
-                        tween(toggle, {BackgroundColor3 = theme.Button3}, 0.2, 1)
-                    end
-                    
+                    tween(toggle, {BackgroundColor3 = theme.Primary}, 0.2, 1)
                     self:fireEvent('onEnable')
                 else
-                    icon.Image = 'rbxassetid://9801456486'
-                    tween(icon, {
-                        Rotation = 360,
-                        ImageColor3 = theme.Secondary
-                    }, 0.3, 1)
-                    
                     if (self.focused) then
                         tween(toggle, {BackgroundColor3 = theme.Button2}, 0.2, 1)
                     else
                         tween(toggle, {BackgroundColor3 = theme.Button1}, 0.2, 1)
                     end
-
                     self:fireEvent('onDisable')
                 end
                 
@@ -4611,19 +4598,10 @@ do
                 local toggle = self.instances.toggle
                 local icon = toggle['#icon']
 
-                icon.Image = 'rbxassetid://9801457539'
-                tween(icon, {
-                    Rotation = 0,
-                    ImageColor3 = theme.Primary
-                }, 0.3, 1)
-                
-                if (self.focused) then
-                    tween(toggle, {BackgroundColor3 = theme.Button4}, 0.2, 1)
-                    tween(toggle['#stroke'], {Color = theme.StrokeHover}, 0.2, 1)
-                else
-                    tween(toggle, {BackgroundColor3 = theme.Button3}, 0.2, 1)
-                    tween(toggle['#stroke'], {Color = theme.Stroke}, 0.2, 1)
-                end
+                icon.Visible = false
+                toggle:SetAttribute('DollarwareEnabled', true)
+                tween(toggle, {BackgroundColor3 = theme.Primary}, 0.2, 1)
+                tween(toggle['#stroke'], {Color = theme.Primary}, 0.2, 1)
                 
                 self:fireEvent('onEnable')
                 self:fireEvent('onToggle', true)
@@ -4636,14 +4614,9 @@ do
                 local toggle = self.instances.toggle
                 local icon = toggle['#icon']
                 
-                icon.Image = 'rbxassetid://9801456486'
-                tween(icon, {
-                    Rotation = 360,
-                    ImageColor3 = theme.Secondary
-                }, 0.3, 1)
-                
-                
-                
+                icon.Visible = false
+                toggle:SetAttribute('DollarwareEnabled', false)
+
                 if (self.focused) then
                     tween(toggle, {BackgroundColor3 = theme.Button2}, 0.2, 1)
                     tween(toggle['#stroke'], {Color = theme.StrokeHover}, 0.2, 1)
@@ -4671,7 +4644,7 @@ do
                         local togInst = toggle.instances.toggle
                         
                         if (toggle.toggled) then
-                            tween(togInst, {BackgroundColor3 = theme.Button4}, 0.2, 1)
+                            tween(togInst, {BackgroundColor3 = theme.Primary}, 0.2, 1)
                         else
                             tween(togInst, {BackgroundColor3 = theme.Button2}, 0.2, 1)
                         end
@@ -4684,7 +4657,7 @@ do
                         
                         local togInst = toggle.instances.toggle
                         if (toggle.toggled) then
-                            tween(togInst, {BackgroundColor3 = theme.Button3}, 0.2, 1)
+                            tween(togInst, {BackgroundColor3 = theme.Primary}, 0.2, 1)
                         else
                             tween(togInst, {BackgroundColor3 = theme.Button1}, 0.2, 1)
                         end
@@ -4706,7 +4679,9 @@ do
                 instances.backToggle = instances.controlFrame['#back-toggle']
                 instances.label = instances.backToggle['#label']
                 instances.toggle = instances.backToggle['#toggle']
-                
+                instances.toggle:SetAttribute('DollarwareEnabled', false)
+                instances.toggle['#icon'].Visible = false
+
                 for i, signals in pairs(self.signals) do 
                     local inst = instances[i]
                     for signal, func in pairs(signals) do
@@ -7753,17 +7728,30 @@ do
         theme.Primary, theme.Secondary = color, color
         if uiScreen then
             for _, object in ipairs(uiScreen:GetDescendants()) do
+                if object:IsA('UIGradient') and object.Parent and object.Parent.Name == '#trim' then
+                    object.Color = ColorSequence.new(color, color)
+                end
                 if object:IsA('GuiObject') then
-                    if object.BackgroundColor3 == previousPrimary or object.BackgroundColor3 == previousSecondary then object.BackgroundColor3 = color end
+                    if object.Name == '#toggle' and object:GetAttribute('DollarwareEnabled') == true then
+                        object.BackgroundColor3 = color
+                    elseif object.BackgroundColor3 == previousPrimary or object.BackgroundColor3 == previousSecondary then
+                        object.BackgroundColor3 = color
+                    end
                 end
                 if object:IsA('UIStroke') then
-                    if object.Color == previousPrimary or object.Color == previousSecondary then object.Color = color end
+                    if object.Color == previousPrimary or object.Color == previousSecondary then
+                        object.Color = color
+                    end
                 end
                 if object:IsA('TextLabel') or object:IsA('TextButton') or object:IsA('TextBox') then
-                    if object.TextColor3 == previousPrimary or object.TextColor3 == previousSecondary then object.TextColor3 = color end
+                    if object.TextColor3 == previousPrimary or object.TextColor3 == previousSecondary then
+                        object.TextColor3 = color
+                    end
                 end
                 if object:IsA('ImageLabel') or object:IsA('ImageButton') then
-                    if object.ImageColor3 == previousPrimary or object.ImageColor3 == previousSecondary then object.ImageColor3 = color end
+                    if object.ImageColor3 == previousPrimary or object.ImageColor3 == previousSecondary then
+                        object.ImageColor3 = color
+                    end
                 end
             end
         end
