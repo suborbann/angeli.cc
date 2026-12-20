@@ -1,0 +1,123 @@
+
+-- DOLLARWARE UI - COMPONENT SHOWCASE
+-- Replace URL with your raw Dollarware library URL.
+
+local ui = loadstring(game:HttpGet("https://raw.githubusercontent.com/suborbann/angeli.cc/refs/heads/main/source.txt"))()
+
+local window = ui.newWindow({
+    text = "Dollarware Showcase",
+    size = Vector2.new(600, 500),
+    resize = true,
+    showAppearanceSettings = true
+})
+
+-- MAIN TAB
+local main = window:addMenu({
+    text = "Components"
+})
+
+local left = main:addSection({
+    text = "Basic Components",
+    side = "left"
+})
+
+local right = main:addSection({
+    text = "Advanced Components",
+    side = "right"
+})
+
+-- LABEL
+left:addLabel({
+    text = "Welcome to Dollarware!"
+})
+
+left:addLabel({
+    text = "All components showcase"
+})
+
+-- BUTTON
+left:addButton({
+    text = "Small Button"
+})
+
+left:addButton({
+    text = "Large Button",
+    style = "large"
+})
+
+-- TOGGLE
+left:addToggle({
+    text = "Toggle"
+})
+
+left:addToggle({
+    text = "Enabled Toggle",
+    state = true
+})
+
+-- DROPDOWN
+right:addDropdown({
+    text = "Single Dropdown",
+    options = {
+        "Option 1",
+        "Option 2",
+        "Option 3",
+        "Option 4"
+    },
+    default = "Option 1"
+})
+
+-- MULTI DROPDOWN
+right:addMultiDropdown({
+    text = "Multi Dropdown",
+    options = {
+        "First",
+        "Second",
+        "Third",
+        "Fourth"
+    },
+    default = {"First", "Second"}
+})
+
+-- SLIDER
+right:addSlider({
+    text = "Slider",
+    min = 0,
+    max = 100,
+    step = 1,
+    value = 50
+})
+
+-- COLOR PICKER
+right:addColorPicker({
+    text = "Color Picker",
+    color = Color3.fromRGB(170, 80, 255)
+})
+
+-- TEXTBOX
+left:addTextbox({
+    text = "Enter text..."
+})
+
+-- HOTKEY
+left:addHotkey({
+    text = "Hotkey",
+    bind = "RightShift"
+})
+
+-- APPEARANCE
+local settings = window:addMenu({
+    text = "Extra Settings"
+})
+
+local appearance = settings:addSection({
+    text = "Colors",
+    side = "left"
+})
+
+appearance:addColorPicker({
+    text = "Custom Accent",
+    color = Color3.fromRGB(170, 80, 255)
+}, function(color)
+    ui.setAccentColor(color)
+end)
