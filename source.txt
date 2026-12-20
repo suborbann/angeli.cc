@@ -7587,7 +7587,7 @@ do
                 
                 hotkey.instances.label.Text = s_title
                 if (s_bind) then 
-                    hotkey:setBind(s_bind)
+                    hotkey:setHotkey(s_bind)
                 end
                 hotkey.instances.controlFrame.Parent = self.instances.controlMenu
                 return hotkey
