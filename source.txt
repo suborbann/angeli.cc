@@ -3979,12 +3979,12 @@ do
                 if (self.selectorFocused) then
                     tween(self.instances.pageSelector, {
                         BackgroundColor3 = theme.Button4,
-                        TextColor3 = theme.Primary
+                        TextColor3 = theme.TextPrimary
                     }, 0.2, 1)
                 else
                     tween(self.instances.pageSelector, {
                         BackgroundColor3 = theme.Button3,
-                        TextColor3 = theme.Primary
+                        TextColor3 = theme.TextPrimary
                     }, 0.2, 1)
                 end
                 
@@ -4067,7 +4067,7 @@ do
             end
             
             elemClasses.window.addMenu = function(self, settings) 
-                if (not typeof(settings) == 'table') then
+                if (typeof(settings) ~= 'table') then
                     return error('expected table for settings', 2) 
                 end
                 
@@ -4397,7 +4397,7 @@ do
             end
             
             elemClasses.menu.addSection = function(self, settings) 
-                if (not typeof(settings) == 'table') then
+                if (typeof(settings) ~= 'table') then
                     return error('expected type table for settings', 2) 
                 end
                 
@@ -4575,12 +4575,15 @@ do
                 toggle:SetAttribute('DollarwareEnabled', newState)
                 if (newState) then
                     tween(toggle, {BackgroundColor3 = theme.Primary}, 0.2, 1)
+                    tween(toggle['#stroke'], {Color = theme.Primary}, 0.2, 1)
                     self:fireEvent('onEnable')
                 else
                     if (self.focused) then
                         tween(toggle, {BackgroundColor3 = theme.Button2}, 0.2, 1)
+                        tween(toggle['#stroke'], {Color = theme.StrokeHover}, 0.2, 1)
                     else
                         tween(toggle, {BackgroundColor3 = theme.Button1}, 0.2, 1)
+                        tween(toggle['#stroke'], {Color = theme.Stroke}, 0.2, 1)
                     end
                     self:fireEvent('onDisable')
                 end
@@ -4700,7 +4703,7 @@ do
             toggle.getValue = toggle.getState
             
             elemClasses.section.addToggle = function(self, settings, callback) 
-                if (not typeof(settings) == 'table') then
+                if (typeof(settings) ~= 'table') then
                     return error('expected type table for settings', 2) 
                 end
                 
@@ -5086,7 +5089,7 @@ do
         
         -- button finalization
         elemClasses.section.addButton = function(self, settings, callback) 
-            if (not typeof(settings) == 'table') then
+            if (typeof(settings) ~= 'table') then
                 return error('expected type table for settings', 2) 
             end
             
@@ -5188,7 +5191,7 @@ do
             end
             
             elemClasses.section.addLabel = function(self, settings) 
-                if (not typeof(settings) == 'table') then
+                if (typeof(settings) ~= 'table') then
                     return error('expected type table for settings', 2) 
                 end
                 
@@ -5458,7 +5461,7 @@ do
             
             
             elemClasses.dropdown.addDropdown = function(self, settings) 
-                if (not typeof(settings) == 'table') then
+                if (typeof(settings) ~= 'table') then
                     return error('expected type table for settings', 2) 
                 end
                 
@@ -5498,8 +5501,9 @@ do
             if self.multi then
                 local names = {}
                 for _, option in ipairs(self.options) do
-                    local value = optionText(option)
-                    if self.selected[value] then table.insert(names, value) end
+                    if self.selected[option.value] then
+                        table.insert(names, option.text)
+                    end
                 end
                 label.Text = (self.name or 'Dropdown') .. ': ' .. (#names > 0 and table.concat(names, ', ') or (self.placeholder or 'Select...'))
             else
@@ -5636,6 +5640,7 @@ do
         dropdown.open = function(self)
             if self.openState then return self end
             self.openState = true
+            self.instances.menuStroke.Enabled = true
             self:fireEvent('onOpen')
             tween(self.instances.button, {BackgroundColor3 = self.focused and theme.Button4 or theme.Button2}, 0.2, 1)
             tween(self.instances.icon, {Rotation = 180, ImageColor3 = theme.Primary}, 0.3, 1)
@@ -5652,6 +5657,7 @@ do
             tween(self.instances.icon, {Rotation = 0, ImageColor3 = theme.Secondary}, 0.3, 1)
             tween(self.instances.menu, {Size = UDim2.new(1, -6, 0, 0)}, 0.2, 1)
             tween(self.instances.controlFrame, {Size = UDim2.new(1, 0, 0, 20)}, 0.2, 1)
+            self.instances.menuStroke.Enabled = false
             return self
         end
         dropdown.click = function(self)
@@ -5736,9 +5742,19 @@ do
             padding.PaddingTop = UDim.new(0, 4)
             padding.Parent = menu
             local menuStroke = Instance.new('UIStroke')
+            menuStroke.Name = '#menu-stroke'
             menuStroke.Color = theme.Stroke
+            menuStroke.Enabled = false
             menuStroke.Parent = menu
-            new.instances = {controlFrame = frame, clickSensor = click, button = button, label = label, icon = icon, menu = menu}
+            new.instances = {
+                controlFrame = frame,
+                clickSensor = click,
+                button = button,
+                label = label,
+                icon = icon,
+                menu = menu,
+                menuStroke = menuStroke
+            }
             click.MouseEnter:Connect(function()
                 new.focused = true
                 new:showTooltip()
@@ -6112,7 +6128,7 @@ do
             end
             
             elemClasses.section.addSlider = function(self, settings, callback) 
-                if (not typeof(settings) == 'table') then
+                if (typeof(settings) ~= 'table') then
                     return error('expected type table for settings', 2) 
                 end
                 
@@ -6527,7 +6543,7 @@ do
             end
 
             elemClasses.section.addColorPicker = function(self, settings, callback) 
-                if (not typeof(settings) == 'table') then
+                if (typeof(settings) ~= 'table') then
                     return error('expected type table for settings', 2) 
                 end
                 
@@ -6964,7 +6980,7 @@ do
             
             
             elemClasses.section.addTextbox = function(self, settings, callback) 
-                if (not typeof(settings) == 'table') then
+                if (typeof(settings) ~= 'table') then
                     return error('expected type table for settings', 2) 
                 end
                 
@@ -7535,7 +7551,7 @@ do
             hotkey.getHotkey = function(self) return self.hotkey end 
             
             elemClasses.section.addHotkey = function(self, settings) 
-                if (not typeof(settings) == 'table') then
+                if (typeof(settings) ~= 'table') then
                     return error('expected type table for settings', 2) 
                 end
                 
